@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 10, 10, 10;
+  --background-end-rgb: 0, 0, 0;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--background-start-rgb)),
+    rgb(var(--background-end-rgb))
+  );
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.social-link {
+  @apply relative inline-flex items-center justify-center;
+  @apply w-10 h-10 rounded-full;
+  @apply hover:bg-white/10 transition-colors duration-300;
+}
+
+.social-link::after {
+  content: '';
+  @apply absolute inset-0;
+  @apply rounded-full border border-white/20;
+  @apply transform scale-0 opacity-0;
+  @apply transition-all duration-300;
+}
+
+.social-link:hover::after {
+  @apply scale-100 opacity-100;
+}
+
+.social-link-footer {
+  @apply relative inline-flex items-center justify-center;
+  @apply w-10 h-10 rounded-full;
+  @apply bg-white/5 hover:bg-white/10;
+  @apply transition-all duration-300;
+  @apply border border-white/10 hover:border-white/20;
+}
+
+.bg-grid-white {
+  mask-image: linear-gradient(to bottom, transparent, black);
+  background-image: 
+    linear-gradient(to right, rgb(255 255 255 / 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.1) 1px, transparent 1px);
+}
+
+/* ... existing styles ... */
+
+/* Add these new styles for merchandise images */
+/* Updated merchandise styles */
+.merch-image-container {
+  @apply relative w-full;
+  @apply overflow-hidden rounded-xl;
+  @apply bg-black;
+  @apply shadow-lg hover:shadow-xl;
+  @apply transition-all duration-300;
+  height: 800px; /* Increased height */
+}
+
+.merch-image {
+  @apply w-full h-full;
+  @apply object-contain; /* Changed to contain */
+  @apply transform hover:scale-105;
+  @apply transition-all duration-500;
+  padding: 2rem; /* Added padding */
+}
+
+/* Updated merchandise grid */
+.merch-grid {
+  @apply grid grid-cols-1 md:grid-cols-2;
+  @apply gap-12; /* Increased gap */
+  @apply w-full max-w-[1400px] mx-auto; /* Increased max-width */
+  @apply px-4;
+}
